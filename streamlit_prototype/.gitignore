@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+/data/
+/src/research_broccoli/data/
+*.csv
+*.csv.gz
+*.log
+.streamlit/secrets.toml
+.env
