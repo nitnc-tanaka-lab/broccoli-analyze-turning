@@ -1,0 +1,5 @@
+# JetsonのシステムOpenCVを使う場合。opencv-pythonは上書きインストールしない。
+# Python 3.10以降を使用し、仮想環境は --system-site-packages で作成する。
+numpy>=1.26,<2
+pandas>=2.2,<3
+Pillow>=10,<13
