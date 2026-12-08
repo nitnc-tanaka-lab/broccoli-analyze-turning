@@ -8,3 +8,40 @@ wheels/
 
 # Virtual environments
 .venv
+
+# 各アプリの仮想環境・ローカル設定
+**/.venv/
+**/venv/
+.env
+.env.*
+**/.streamlit/secrets.toml
+.pytest_cache/
+
+# 研究用ログ（説明ファイルだけを管理する）
+/data/*
+!/data/.gitkeep
+!/data/README.md
+**/data/**/*.csv
+*.csv
+*.csv.gz
+*.log
+*.log.gz
+*.parquet
+*.bag
+*.db3
+
+# Temporary files and local credentials
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+Thumbs.db
+.DS_Store
+credentials.json
+secrets.json
+secrets.toml
+*.pem
+*.key
+*.pfx
+*.p12
