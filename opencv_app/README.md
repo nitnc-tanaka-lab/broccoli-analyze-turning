@@ -7,13 +7,14 @@
 
 ## 起動
 
-リポジトリ直下から専用環境で実行します。
+Windowsではリポジトリ直下でuvを使用します。
 
 ```powershell
-py -3.13 -m venv opencv_app/.venv
-.\opencv_app\.venv\Scripts\python.exe -m pip install -r opencv_app/requirements.txt
-.\opencv_app\.venv\Scripts\python.exe opencv_app/app.py
+uv sync
+uv run python opencv_app/app.py
 ```
+
+依存はルートのpyproject.tomlとuv.lockで管理します。requirements.txtは補助的な配布用です。
 
 CSVがなければ`data/`へ計測CSVを保存するか、`--csv "ファイルパス"`で指定します。
 `--data-dir`による検索先変更と、`--font`による日本語TTF/TTCの指定もできます。
@@ -56,5 +57,5 @@ Jetson用requirementsにはOpenCVを含めません。GUIなしのheadless版で
 リポジトリ直下から実行します。
 
 ```powershell
-.\opencv_app\.venv\Scripts\python.exe -m unittest discover -s opencv_app/tests
+uv run python -m unittest discover -s opencv_app/tests
 ```
