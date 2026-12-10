@@ -358,8 +358,16 @@ def main(argv=None) -> int:
         cv2.createTrackbar("Range end", WINDOW, len(viewer.data)-1, max(1,len(viewer.data)-1), range_changed)
         syncing = False
         sync_bars()
+        # Some HighGUI backends report the window as invisible until its first
+        # frame has been shown. Render once before checking WND_PROP_VISIBLE.
+        cv2.imshow(WINDOW, viewer.render())
+        cv2.waitKey(1)
         previous = None
-        while cv2.getWindowProperty(WINDOW,cv2.WND_PROP_VISIBLE) >= 1:
+        while True:
+            # Some Jetson HighGUI backends return -1 for an unsupported
+            # visibility property even while the window is usable.
+            if cv2.getWindowProperty(WINDOW, cv2.WND_PROP_VISIBLE) == 0:
+                break
             viewer.advance(time.monotonic())
             state = (viewer.file_index, viewer.position, viewer.playing, viewer.speed_index,
                      viewer.range_start, viewer.range_end, tuple(viewer.boundaries), tuple(sorted(viewer.visible)),

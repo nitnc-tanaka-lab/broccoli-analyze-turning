@@ -12,7 +12,7 @@
 - `opencv_app/`：OpenCV版の起動ファイル・依存条件・テスト。
 - `src/research_broccoli/`：OpenCV版の解析・描画・操作モジュールと既存の研究ファイル。
 - `data/`：ローカルの研究用CSV。Git管理しない。
-- ルートの`pyproject.toml`・`uv.lock`：既存の研究環境。各アプリの環境と分ける。
+- ルートの`pyproject.toml`・`uv.lock`：両アプリと研究用ライブラリの依存をuvで管理する。
 
 ## 開発ルール
 
@@ -28,3 +28,17 @@
 - JetsonのJetPack・Python・既存OpenCVを確認してから依存条件を変更する。
 - イチゴ研究のフォルダには一切変更を加えない。
 - 明示的な依頼なしにGitHubへPushしない。Git履歴の書き換えを行わない。
+
+## uvでの開発・起動
+
+- 作業先はこの`broccoli-analyze-turning`リポジトリに統一する。
+- 依存の追加・更新は`uv add`、環境の同期は`uv sync`を使用する。
+- OpenCV版：リポジトリ直下で`uv run python opencv_app/app.py`。
+- Streamlit版：リポジトリ直下で`uv run python -m streamlit run streamlit_prototype/app.py`。
+- 他フォルダの仮想環境を起動に流用しない。Pythonのバージョンや既存環境を無断で作り直さない。
+- requirements.txtは補助的な配布用とし、uv側と矛盾する依存条件を追加しない。
+
+## 作業開始時の参照
+
+新しい作業を始める前に[研究計画・開発状況](docs/research_plan.md)を読み、研究背景・実装済み機能・今後の計画を確認する。
+実装状況は現在のソースで再確認し、変更や検証結果に応じて研究計画を更新する。
